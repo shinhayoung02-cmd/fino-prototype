@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import heroIllustration from '../../assets/home/hero-illustration.png'
-import iconSearch from '../../assets/home/icon-search.svg'
+import heroIllustration from '../../assets/home/hero-illustration.svg'
 import iconChevronRight from '../../assets/home/icon-chevron-right.svg'
 import mapPreview from '../../assets/home/map-preview.png'
 import mapPin from '../../assets/home/map-pin-figma.svg'
@@ -55,7 +54,6 @@ export default function Home({
   foundMatchResultPath = '/found/match-result',
   flowHistory = [],
 }) {
-  const [query, setQuery] = useState('')
   const activityItems = useRecentActivity(flowHistory)
   const [isScanPaused, setIsScanPaused] = useState(false)
   const [isFoundScanPaused, setIsFoundScanPaused] = useState(false)
@@ -82,12 +80,6 @@ export default function Home({
     return () => scrollEl.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const handleSearchSubmit = (event) => {
-    event.preventDefault()
-    const trimmed = query.trim()
-    navigate(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search')
-  }
-
   const handleNearbyCardClick = () => {
     if (completedItem) {
       navigate(isApprovalResultReady ? '/matching/result/ownership/approved' : '/matching/result')
@@ -99,147 +91,131 @@ export default function Home({
   const NearbyCardTag = isNearbyCardLinked ? 'button' : 'div'
 
   return (
-    <div className="home" ref={rootRef}>
+    <div className={`home${isScrolledToEnd ? ' home--at-end' : ''}`} ref={rootRef}>
       <section className="home-hero">
         <img src={heroIllustration} alt="" className="home-hero__illustration" />
         <h2 className="home-hero__title">
           잃어버린 순간부터,
           <br />
-          <span className="home-hero__brand">FINO</span>가 함께 찾아요!
+          <span className="home-hero__brand">FINO</span>와 함께 찾아요!
         </h2>
         <p className="home-hero__subtitle">분실물 등록하고 찾아보세요</p>
       </section>
 
-      <div className="home__section home__section--search">
-        <form className="home-search" role="search" onSubmit={handleSearchSubmit}>
-          <input
-            type="search"
-            className="home-search__input"
-            placeholder="잃어버린 물건을 검색해보세요"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onFocus={(event) => {
-              event.target.blur()
-              navigate('/search')
-            }}
-          />
-          <button type="submit" className="home-search__submit" aria-label="검색">
-            <img src={iconSearch} alt="" className="home-search__icon" />
-          </button>
-        </form>
-      </div>
-
-      <div className="home__section">
-        <div className="home-quick-row">
-          <QuickActionCard
-            title="분실물 등록"
-            description="잃어버린 물건을 등록하고 찾기 시작해요"
-            onClick={() => {
-              if (storageItems.length > 0) {
-                setStorageDialogOpen(true)
-                return
-              }
-              onRegisterNew?.()
-              navigate('/lost/new')
-            }}
-          />
-          <QuickActionCard
-            title="습득물 제보"
-            description="발견한 물건을 빠르게 등록해요"
-            onClick={() => setFoundSheetOpen(true)}
-          />
-        </div>
-      </div>
-
-      {completedItem && (
+      <div className="home__body">
         <div className="home__section">
-          <ScanningCard
-            item={completedItem}
-            isPaused={isScanPaused}
-            onTogglePause={() => setIsScanPaused((prev) => !prev)}
-            onEdit={() => {
-              onEditItem?.()
-              navigate('/lost/new')
-            }}
-          />
-        </div>
-      )}
-
-      {!completedItem && completedFoundItem && (
-        <div className="home__section">
-          <ScanningCard
-            item={completedFoundItem}
-            isPaused={isFoundScanPaused}
-            onTogglePause={() => setIsFoundScanPaused((prev) => !prev)}
-            onEdit={() => {
-              onEditFoundItem?.()
-              navigate('/found/new/main')
-            }}
-            itemVerb="습득했어요"
-            scanningTargetLabel="분실물"
-          />
-        </div>
-      )}
-
-      <div className="home__section">
-        <div className="home-section-head">
-          <h3 className="home-section-head__title">내 주변 습득물</h3>
-          <button type="button" className="home-section-head__link" onClick={() => navigate('/map')}>
-            지도보기
-          </button>
-        </div>
-        <NearbyCardTag
-          type={isNearbyCardLinked ? 'button' : undefined}
-          className={`home-nearby-card${isNearbyCardLinked ? ' home-nearby-card--linked' : ''}`}
-          onClick={isNearbyCardLinked ? handleNearbyCardClick : undefined}
-        >
-          <div className="home-map">
-            <div
-              ref={mapContainerRef}
-              className="home-map__canvas"
-              style={{ visibility: mapReady && !mapFailed ? 'visible' : 'hidden' }}
+          <div className="home-quick-row">
+            <QuickActionCard
+              title="분실물 등록"
+              description="잃어버린 물건을 등록하고 찾기 시작해요"
+              onClick={() => {
+                if (storageItems.length > 0) {
+                  setStorageDialogOpen(true)
+                  return
+                }
+                onRegisterNew?.()
+                navigate('/lost/new')
+              }}
             />
-            {(!mapReady || mapFailed) && (
-              <img src={mapPreview} alt="지도 미리보기" className="home-map__image" />
-            )}
-            <div className="home-map__pin" style={{ left: '50%', top: '50%' }}>
-              <img src={mapPin} alt="" className="home-map__pin-img" />
-            </div>
-            <div
-              className="home-map__pin"
-              style={{ left: 'calc(50% + 90.5px)', top: 'calc(50% - 51px)' }}
-            >
-              <img src={mapPin} alt="" className="home-map__pin-img" />
-            </div>
+            <QuickActionCard
+              title="습득물 제보"
+              description="발견한 물건을 빠르게 등록해요"
+              onClick={() => setFoundSheetOpen(true)}
+            />
           </div>
-          <div className="home-nearby-info">
-            <img src={itemWallet} alt="검정 반지갑" className="home-nearby-info__photo" />
-            <div className="home-nearby-info__body">
-              <p className="home-nearby-info__title">검정 반지갑 습득</p>
-              <p className="home-nearby-info__row">
-                <img src={iconPayment} alt="" />
-                검정색 Matin Kim 가죽 반지갑
-              </p>
-              <p className="home-nearby-info__row">
-                <img src={iconClock} alt="" />
-                오늘 오전 9~12시
-              </p>
-              <p className="home-nearby-info__location">서울 마포구 홍대입구역</p>
-            </div>
-          </div>
-        </NearbyCardTag>
-      </div>
-
-      <div className="home__section">
-        <div className="home-section-head">
-          <h3 className="home-section-head__title">최근 활동</h3>
-          {activityItems.length > ACTIVITY_LIMIT && (
-            <button type="button" className="home-section-head__link" onClick={() => navigate('/activity')}>
-              더보기
-            </button>
-          )}
         </div>
-        <ActivityTimeline items={activityItems.slice(0, ACTIVITY_LIMIT)} />
+
+        {completedItem && (
+          <div className="home__section">
+            <ScanningCard
+              item={completedItem}
+              isPaused={isScanPaused}
+              onTogglePause={() => setIsScanPaused((prev) => !prev)}
+              onEdit={() => {
+                onEditItem?.()
+                navigate('/lost/new')
+              }}
+            />
+          </div>
+        )}
+
+        {!completedItem && completedFoundItem && (
+          <div className="home__section">
+            <ScanningCard
+              item={completedFoundItem}
+              isPaused={isFoundScanPaused}
+              onTogglePause={() => setIsFoundScanPaused((prev) => !prev)}
+              onEdit={() => {
+                onEditFoundItem?.()
+                navigate('/found/new/main')
+              }}
+              itemVerb="습득했어요"
+              scanningTargetLabel="분실물"
+            />
+          </div>
+        )}
+
+        <div className="home__section">
+          <div className="home-section-head home-section-head--nearby">
+            <h3 className="home-section-head__title">내 주변 습득물</h3>
+            <button type="button" className="home-section-head__link" onClick={() => navigate('/map')}>
+              지도보기
+            </button>
+          </div>
+          <NearbyCardTag
+            type={isNearbyCardLinked ? 'button' : undefined}
+            className={`home-nearby-card${isNearbyCardLinked ? ' home-nearby-card--linked' : ''}`}
+            onClick={isNearbyCardLinked ? handleNearbyCardClick : undefined}
+          >
+            <div className="home-map">
+              <div
+                ref={mapContainerRef}
+                className="home-map__canvas"
+                style={{ visibility: mapReady && !mapFailed ? 'visible' : 'hidden' }}
+              />
+              {(!mapReady || mapFailed) && (
+                <img src={mapPreview} alt="지도 미리보기" className="home-map__image" />
+              )}
+              <div className="home-map__pin" style={{ left: '50%', top: '50%' }}>
+                <img src={mapPin} alt="" className="home-map__pin-img" />
+              </div>
+              <div
+                className="home-map__pin"
+                style={{ left: 'calc(50% + 90.5px)', top: 'calc(50% - 51px)' }}
+              >
+                <img src={mapPin} alt="" className="home-map__pin-img" />
+              </div>
+            </div>
+            <div className="home-nearby-info">
+              <img src={itemWallet} alt="검정 반지갑" className="home-nearby-info__photo" />
+              <div className="home-nearby-info__body">
+                <p className="home-nearby-info__title">검정 반지갑 습득</p>
+                <p className="home-nearby-info__row">
+                  <img src={iconPayment} alt="" />
+                  검정색 Matin Kim 가죽 반지갑
+                </p>
+                <p className="home-nearby-info__row">
+                  <img src={iconClock} alt="" />
+                  오늘 오전 9~12시
+                </p>
+                <p className="home-nearby-info__location">서울 마포구 홍대입구역</p>
+              </div>
+            </div>
+          </NearbyCardTag>
+        </div>
+
+        <div className="home__section">
+          <div className="home-section-head">
+            <h3 className="home-section-head__title">최근 활동</h3>
+            {activityItems.length > ACTIVITY_LIMIT && (
+              <button type="button" className="home-section-head__link" onClick={() => navigate('/activity')}>
+                더보기
+              </button>
+            )}
+          </div>
+          <ActivityTimeline items={activityItems.slice(0, ACTIVITY_LIMIT)} />
+        </div>
+
       </div>
 
       {!isScrolledToEnd && (
