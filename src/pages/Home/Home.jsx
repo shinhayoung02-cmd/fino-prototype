@@ -77,7 +77,14 @@ export default function Home({
     }
     handleScroll()
     scrollEl.addEventListener('scroll', handleScroll)
-    return () => scrollEl.removeEventListener('scroll', handleScroll)
+    // 최근 활동이 늦게 채워지거나 창 크기가 바뀌어도 스크롤 힌트를 다시 판단
+    const resizeObserver = new ResizeObserver(handleScroll)
+    resizeObserver.observe(scrollEl)
+    resizeObserver.observe(rootRef.current)
+    return () => {
+      scrollEl.removeEventListener('scroll', handleScroll)
+      resizeObserver.disconnect()
+    }
   }, [])
 
   const handleNearbyCardClick = () => {

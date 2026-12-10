@@ -1,5 +1,5 @@
 .file-preview-overlay {
-  position: absolute;
+  position: fixed; /* 앱 셸 전체(헤더·하단 인디케이터 영역까지) 덮기 — .app-shell의 transform이 기준 */
   inset: 0;
   background: rgba(0, 0, 0, 0.72);
   display: flex;

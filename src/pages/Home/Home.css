@@ -1,6 +1,7 @@
 .home {
   display: flex;
   flex-direction: column;
+  min-height: 100%; /* 화면이 길어도 회색 본문이 끝까지 */
 }
 
 /* Figma 1494:40105 — 상단바 아래 30px에 문구, 카드 행은 상단바 아래 136px */
@@ -69,6 +70,7 @@
 .home__body {
   position: relative;
   z-index: 1;
+  flex: 1;
   padding-bottom: var(--space-6);
 }
 
@@ -451,7 +453,7 @@ button.home-quick-card:active {
 .home .bottom-sheet {
   position: relative;
   border-radius: 24px 24px 0 0;
-  padding: 0 0 env(safe-area-inset-bottom, 0);
+  padding: 0 0 max(18px, env(safe-area-inset-bottom, 0px)); /* + 버튼 영역 16px = 버튼~화면 끝 34px */
 }
 
 .home .bottom-sheet__handle {

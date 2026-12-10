@@ -1,7 +1,7 @@
 /* Range sheet (bottom sheet) */
 
 .range-sheet-overlay {
-  position: absolute;
+  position: fixed; /* 앱 셸 전체(헤더·하단 인디케이터 영역까지) 덮기 — .app-shell의 transform이 기준 */
   inset: 0;
   z-index: 60;
   display: flex;
@@ -17,11 +17,10 @@
 
 .range-sheet {
   position: relative;
-  width: 100%;
-  max-width: 402px;
+  width: 100%; /* 폰 폭 전체 — 다른 시트와 같이 좌우 16px 안쪽 정렬 */
   background: var(--color-bg);
   border-radius: 24px 24px 0 0;
-  padding: 6px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 16px max(34px, env(safe-area-inset-bottom, 0px)); /* 버튼~화면 끝 34px */
   animation: sheet-slide-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -146,7 +145,7 @@
 /* Wheel picker popup (centered) */
 
 .wheel-popup-overlay {
-  position: absolute;
+  position: fixed; /* 앱 셸 전체(헤더·하단 인디케이터 영역까지) 덮기 — .app-shell의 transform이 기준 */
   inset: 0;
   z-index: 60;
   display: flex;
