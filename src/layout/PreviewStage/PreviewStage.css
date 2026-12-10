@@ -42,5 +42,13 @@
 
 .is-live .preview-stage {
   padding: 0;
-  background: #f2f3f6;
+  background: #2d2d2d; /* 넓은 화면에서 앱 기둥 양옆 */
+}
+
+/* 넓은 화면은 스크롤 끝 바운스 영역도 같은 색 (폰에선 앱이 화면을 꽉 채워 해당 없음) */
+@media (min-width: 431px) {
+  html.is-live,
+  .is-live body {
+    background: #2d2d2d;
+  }
 }
