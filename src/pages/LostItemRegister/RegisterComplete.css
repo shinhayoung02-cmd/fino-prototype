@@ -131,19 +131,10 @@
 
 
 /* 분실물 등록 완료 — Figma 1494:42744 (헤더 아래 106px에 그래픽, 위에서부터 배치) */
-/* 버튼만 x17·폭 369 */
-.register-complete--lost .register-complete__next-wrap {
-  padding-left: 1px;
-}
 
 .register-complete--lost .register-complete__body {
   justify-content: flex-start;
   padding-top: 86px;
-}
-
-.register-complete--lost .register-complete__card {
-  width: 370px;
-  max-width: 100%;
 }
 
 .register-complete--lost .register-complete__desc {

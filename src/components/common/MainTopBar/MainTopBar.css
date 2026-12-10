@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: space-between;
   height: 44px;
-  padding: 0 28px 0 23px; /* Figma 1494:40254 로고 x23 · 1494:41885 아이콘 끝 x374 */
+  padding: 0 16px; /* 화면 좌우 16px */
   flex-shrink: 0;
   background: var(--color-bg);
 }

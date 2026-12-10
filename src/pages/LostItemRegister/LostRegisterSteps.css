@@ -117,7 +117,7 @@
 
 .lost-steps__next-wrap {
   margin-top: auto;
-  padding: 32px 16px 0 17px;
+  padding: 32px 16px 0;
 }
 
 /* 1/4 사진 — Figma Attachment Input(1494:41921) 115.625px 타일 */
@@ -214,7 +214,6 @@
 
 .lost-steps__question-title {
   margin: 0;
-  padding: 0 10px;
   font-size: 22px;
   font-weight: 700;
   line-height: 32px;
@@ -225,8 +224,6 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: 362px;
-  max-width: 100%;
 }
 
 .lost-steps__choice {
@@ -422,7 +419,7 @@
   flex-direction: column;
   gap: 4px;
   margin-top: auto;
-  padding: 32px 16px 0 17px;
+  padding: 32px 16px 0;
 }
 
 .lost-review__edit {

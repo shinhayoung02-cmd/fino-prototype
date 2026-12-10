@@ -8,13 +8,13 @@
 .home-hero {
   position: relative;
   height: 136px;
-  padding: 30px 16px 0 26px;
+  padding: 30px 16px 0;
   flex-shrink: 0;
 }
 
 .home-hero__illustration {
   position: absolute;
-  right: 17px;
+  right: 16px;
   top: 20.125px;
   width: 169px;
   height: 126.75px;
@@ -88,7 +88,7 @@
 }
 
 .home__section {
-  padding: 24px 17px 0;
+  padding: 24px 16px 0; /* 화면 좌우 16px */
 }
 
 .home__section:first-child {
