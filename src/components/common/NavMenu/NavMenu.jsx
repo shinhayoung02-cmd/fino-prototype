@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { SidePanelRoot, SidePanelContent, SidePanelBody } from '../../../../seed-design/ui/side-panel'
 import './NavMenu.css'
 
 const PANEL_WIDTH = 300
@@ -64,6 +65,11 @@ const FLOW_GROUPS = [
       { label: '습득자 확인중', path: '/matching/result/ownership/finder-review' },
       { label: '소유권 확인(승인됨)', path: '/matching/result/ownership/approved' },
       { label: '분실물 등록', path: '/lost/new' },
+      { label: '사진 등록(1/4)', path: '/lost/new/photo' },
+      { label: '물건 정보(2/4)', path: '/lost/new/info' },
+      { label: '분실 시각(3/4)', path: '/lost/new/time' },
+      { label: '분실 위치(4/4)', path: '/lost/new/place' },
+      { label: '등록 내용 확인', path: '/lost/new/review' },
       { label: '분실 위치 선택', path: '/lost/new/location' },
       { label: '등록 완료', path: '/lost/new/done' },
       { label: '채팅 목록', path: '/chat' },
@@ -78,6 +84,11 @@ const FLOW_GROUPS = [
     items: [
       { label: '분실 홈', path: '/' },
       { label: '분실물 등록', path: '/lost/new' },
+      { label: '사진 등록(1/4)', path: '/lost/new/photo' },
+      { label: '물건 정보(2/4)', path: '/lost/new/info' },
+      { label: '분실 시각(3/4)', path: '/lost/new/time' },
+      { label: '분실 위치(4/4)', path: '/lost/new/place' },
+      { label: '등록 내용 확인', path: '/lost/new/review' },
       { label: '분실 위치 선택', path: '/lost/new/location' },
       { label: '등록 완료', path: '/lost/new/done' },
     ],
@@ -197,9 +208,7 @@ export const FLOW_LABELS = FLOW_GROUPS.flatMap((g) => g.items).reduce(
   {},
 )
 
-export default function NavMenu({
-  isOpen,
-  onClose,
+function FlowSettings({
   isMultipleClaimantsFlow,
   onToggleMultipleClaimantsFlow,
   isQuizFailFlow,
@@ -215,7 +224,126 @@ export default function NavMenu({
   onSelectDeliveryMethod,
   onToggleFoundMultipleClaimantsFlow,
 }) {
-  // 폰 프레임 밖에 떠 있는 접이식 패널. 헤더를 끌면 이동, 짧게 누르면 접기/펼치기. 앱 안 ☰ 버튼은 펼치기.
+  return (
+    <div className="nav-menu__settings">
+      <button
+        type="button"
+        className={`nav-menu__switch-row${isMultipleClaimantsFlow ? ' nav-menu__switch-row--on' : ''}`}
+        role="switch"
+        aria-checked={isMultipleClaimantsFlow}
+        onClick={() => onToggleMultipleClaimantsFlow?.()}
+      >
+        <span className="nav-menu__switch-label">
+          <span className="nav-menu__switch-title">다중 분실자 포함 플로우</span>
+          <span className="nav-menu__switch-desc">
+            {isMultipleClaimantsFlow
+              ? '같은 물건을 찾는 사람이 여러 명일 때'
+              : '같은 물건을 찾는 사람이 여러 명일 때'}
+          </span>
+        </span>
+        <span className="nav-menu__switch-track">
+          <span className="nav-menu__switch-thumb" />
+        </span>
+      </button>
+      <button
+        type="button"
+        className={`nav-menu__switch-row${isQuizFailFlow ? ' nav-menu__switch-row--on' : ''}`}
+        role="switch"
+        aria-checked={isQuizFailFlow}
+        onClick={() => onToggleQuizFailFlow?.()}
+      >
+        <span className="nav-menu__switch-label">
+          <span className="nav-menu__switch-title">퀴즈 실패 플로우</span>
+          <span className="nav-menu__switch-desc">
+            {isQuizFailFlow
+              ? '주인 확인이 한 번에 되지 않았을 때'
+              : '주인 확인이 한 번에 되지 않았을 때'}
+          </span>
+        </span>
+        <span className="nav-menu__switch-track">
+          <span className="nav-menu__switch-thumb" />
+        </span>
+      </button>
+      <p className="nav-menu__settings-hint">
+        아래 스위치는 습득자 플로우에서만 사용해요.
+      </p>
+      <button
+        type="button"
+        className={`nav-menu__switch-row${isFoundRestrictedFlow ? ' nav-menu__switch-row--on' : ''}`}
+        role="switch"
+        aria-checked={isFoundRestrictedFlow}
+        onClick={() => onToggleFoundRestrictedFlow?.()}
+      >
+        <span className="nav-menu__switch-label">
+          <span className="nav-menu__switch-title">개인 보관 불가 물건 </span>
+          <span className="nav-menu__switch-desc">
+            {isFoundRestrictedFlow
+              ? '직접 보관할 수 없는 물건일 경우'
+              : '직접 보관할 수 없는 물건일 경우'}
+          </span>
+        </span>
+        <span className="nav-menu__switch-track">
+          <span className="nav-menu__switch-thumb" />
+        </span>
+      </button>
+      <button
+        type="button"
+        className={`nav-menu__switch-row${isFoundMultipleClaimantsFlow ? ' nav-menu__switch-row--on' : ''}`}
+        role="switch"
+        aria-checked={isFoundMultipleClaimantsFlow}
+        onClick={() => onToggleFoundMultipleClaimantsFlow?.()}
+      >
+        <span className="nav-menu__switch-label">
+          <span className="nav-menu__switch-title">다중 분실자 플로우(습득자)</span>
+          <span className="nav-menu__switch-desc">같은 물건을 찾는 사람이 여러 명일 때</span>
+        </span>
+        <span className="nav-menu__switch-track">
+          <span className="nav-menu__switch-thumb" />
+        </span>
+      </button>
+      <div className="nav-menu__choice">
+        <span className="nav-menu__switch-title">반환 방식(습득자)</span>
+        <div className="nav-menu__choice-group">
+          {deliveryMethodOptions.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              className={`nav-menu__choice-btn${deliveryMethodPick === option.id ? ' nav-menu__choice-btn--on' : ''}`}
+              aria-pressed={deliveryMethodPick === option.id}
+              onClick={() => onSelectDeliveryMethod?.(option.id)}
+            >
+              {option.label.replace(/(로)? 전달$/, '')}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="nav-menu__settings-hint">아래 스위치는 분실자 플로우에서 사용해요.</p>
+      <button
+        type="button"
+        className={`nav-menu__switch-row${hasStorageItems ? ' nav-menu__switch-row--on' : ''}`}
+        role="switch"
+        aria-checked={hasStorageItems}
+        onClick={() => onToggleHasStorageItems?.()}
+      >
+        <span className="nav-menu__switch-label">
+          <span className="nav-menu__switch-title">보관함 물건 있음</span>
+          <span className="nav-menu__switch-desc">켜면 분실물 등록 시 보관함 팝업이 떠요</span>
+        </span>
+        <span className="nav-menu__switch-track">
+          <span className="nav-menu__switch-thumb" />
+        </span>
+      </button>
+      <button type="button" className="nav-menu__restart" onClick={() => onRestart?.()}>
+        처음부터 다시 시작
+      </button>
+      <p className="nav-menu__settings-hint">설정은 그대로 두고 진행 상태만 초기화해요.</p>
+    </div>
+  )
+}
+
+export default function NavMenu({ isOpen, onClose, ...settingsProps }) {
+  // 폰 프레임 밖에 떠 있는 접이식 패널. 헤더를 끌면 이동, 짧게 누르면 접기/펼치기, X는 숨기기(새로고침하면 다시 보임).
+  const [isDockVisible, setDockVisible] = useState(true)
   const [isExpanded, setExpanded] = useState(true)
   const [pos, setPos] = useState(() => ({
     left: Math.max(8, Math.min(window.innerWidth / 2 + 241, window.innerWidth - PANEL_WIDTH - 8)),
@@ -243,148 +371,45 @@ export default function NavMenu({
     if (dragRef.current && !dragRef.current.moved) setExpanded((v) => !v)
     dragRef.current = null
   }
-  useEffect(() => {
-    if (isOpen) {
-      setExpanded(true)
-      onClose?.()
-    }
-  }, [isOpen, onClose])
-
-  return createPortal(
-    <aside
-      className={`nav-menu-scope nav-menu__dock${isExpanded ? '' : ' nav-menu__dock--collapsed'}`}
-      style={{ left: pos.left, top: pos.top, width: PANEL_WIDTH }}
-    >
-      <button
-        type="button"
-        className="nav-menu__dock-head"
-        aria-expanded={isExpanded}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') setExpanded((v) => !v)
-        }}
-      >
-        <span className="nav-menu__dock-title">플로우 설정</span>
-        <span className="nav-menu__dock-chevron" aria-hidden="true" />
-      </button>
-      {isExpanded && (
-            <div className="nav-menu__settings">
+  return (
+    <>
+      {/* 앱 안 ☰ 버튼 → 폰 화면 안 오른쪽 패널 */}
+      <div className="nav-menu-scope">
+        <SidePanelRoot open={isOpen} onOpenChange={(open) => !open && onClose?.()} direction="right">
+          <SidePanelContent title="플로우 설정" className="nav-menu__content" style={{ width: '80%', maxWidth: '80%' }}>
+            <SidePanelBody>
+              <FlowSettings {...settingsProps} />
+            </SidePanelBody>
+          </SidePanelContent>
+        </SidePanelRoot>
+      </div>
+      {isDockVisible &&
+        createPortal(
+          <aside
+            className={`nav-menu-scope nav-menu__dock${isExpanded ? '' : ' nav-menu__dock--collapsed'}`}
+            style={{ left: pos.left, top: pos.top, width: PANEL_WIDTH }}
+          >
+            <div className="nav-menu__dock-bar">
               <button
                 type="button"
-                className={`nav-menu__switch-row${isMultipleClaimantsFlow ? ' nav-menu__switch-row--on' : ''}`}
-                role="switch"
-                aria-checked={isMultipleClaimantsFlow}
-                onClick={() => onToggleMultipleClaimantsFlow?.()}
+                className="nav-menu__dock-head"
+                aria-expanded={isExpanded}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') setExpanded((v) => !v)
+                }}
               >
-                <span className="nav-menu__switch-label">
-                  <span className="nav-menu__switch-title">다중 분실자 포함 플로우</span>
-                  <span className="nav-menu__switch-desc">
-                    {isMultipleClaimantsFlow
-                      ? '같은 물건을 찾는 사람이 여러 명일 때'
-                      : '같은 물건을 찾는 사람이 여러 명일 때'}
-                  </span>
-                </span>
-                <span className="nav-menu__switch-track">
-                  <span className="nav-menu__switch-thumb" />
-                </span>
+                <span className="nav-menu__dock-title">플로우 설정</span>
+                <span className="nav-menu__dock-chevron" aria-hidden="true" />
               </button>
-              <button
-                type="button"
-                className={`nav-menu__switch-row${isQuizFailFlow ? ' nav-menu__switch-row--on' : ''}`}
-                role="switch"
-                aria-checked={isQuizFailFlow}
-                onClick={() => onToggleQuizFailFlow?.()}
-              >
-                <span className="nav-menu__switch-label">
-                  <span className="nav-menu__switch-title">퀴즈 실패 플로우</span>
-                  <span className="nav-menu__switch-desc">
-                    {isQuizFailFlow
-                      ? '주인 확인이 한 번에 되지 않았을 때'
-                      : '주인 확인이 한 번에 되지 않았을 때'}
-                  </span>
-                </span>
-                <span className="nav-menu__switch-track">
-                  <span className="nav-menu__switch-thumb" />
-                </span>
-              </button>
-              <p className="nav-menu__settings-hint">
-                아래 스위치는 습득자 플로우에서만 사용해요.
-              </p>
-              <button
-                type="button"
-                className={`nav-menu__switch-row${isFoundRestrictedFlow ? ' nav-menu__switch-row--on' : ''}`}
-                role="switch"
-                aria-checked={isFoundRestrictedFlow}
-                onClick={() => onToggleFoundRestrictedFlow?.()}
-              >
-                <span className="nav-menu__switch-label">
-                  <span className="nav-menu__switch-title">개인 보관 불가 물건 </span>
-                  <span className="nav-menu__switch-desc">
-                    {isFoundRestrictedFlow
-                      ? '직접 보관할 수 없는 물건일 경우'
-                      : '직접 보관할 수 없는 물건일 경우'}
-                  </span>
-                </span>
-                <span className="nav-menu__switch-track">
-                  <span className="nav-menu__switch-thumb" />
-                </span>
-              </button>
-              <button
-                type="button"
-                className={`nav-menu__switch-row${isFoundMultipleClaimantsFlow ? ' nav-menu__switch-row--on' : ''}`}
-                role="switch"
-                aria-checked={isFoundMultipleClaimantsFlow}
-                onClick={() => onToggleFoundMultipleClaimantsFlow?.()}
-              >
-                <span className="nav-menu__switch-label">
-                  <span className="nav-menu__switch-title">다중 분실자 플로우(습득자)</span>
-                  <span className="nav-menu__switch-desc">같은 물건을 찾는 사람이 여러 명일 때</span>
-                </span>
-                <span className="nav-menu__switch-track">
-                  <span className="nav-menu__switch-thumb" />
-                </span>
-              </button>
-              <div className="nav-menu__choice">
-                <span className="nav-menu__switch-title">반환 방식(습득자)</span>
-                <div className="nav-menu__choice-group">
-                  {deliveryMethodOptions.map((option) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      className={`nav-menu__choice-btn${deliveryMethodPick === option.id ? ' nav-menu__choice-btn--on' : ''}`}
-                      aria-pressed={deliveryMethodPick === option.id}
-                      onClick={() => onSelectDeliveryMethod?.(option.id)}
-                    >
-                      {option.label.replace(/(로)? 전달$/, '')}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <p className="nav-menu__settings-hint">아래 스위치는 분실자 플로우에서 사용해요.</p>
-              <button
-                type="button"
-                className={`nav-menu__switch-row${hasStorageItems ? ' nav-menu__switch-row--on' : ''}`}
-                role="switch"
-                aria-checked={hasStorageItems}
-                onClick={() => onToggleHasStorageItems?.()}
-              >
-                <span className="nav-menu__switch-label">
-                  <span className="nav-menu__switch-title">보관함 물건 있음</span>
-                  <span className="nav-menu__switch-desc">켜면 분실물 등록 시 보관함 팝업이 떠요</span>
-                </span>
-                <span className="nav-menu__switch-track">
-                  <span className="nav-menu__switch-thumb" />
-                </span>
-              </button>
-              <button type="button" className="nav-menu__restart" onClick={() => onRestart?.()}>
-                처음부터 다시 시작
-              </button>
-              <p className="nav-menu__settings-hint">설정은 그대로 두고 진행 상태만 초기화해요.</p>
+              <button type="button" className="nav-menu__dock-close" aria-label="패널 닫기" onClick={() => setDockVisible(false)} />
             </div>
-      )}
-    </aside>,
-    document.body,
+            {isExpanded && <FlowSettings {...settingsProps} />}
+          </aside>,
+          document.body,
+        )}
+    </>
   )
 }
