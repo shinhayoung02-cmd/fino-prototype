@@ -72,7 +72,7 @@
 }
 
 .return-proposal-review__card {
-  margin: 0 -6px 12px;
+  margin: 0 0 12px;
   background: var(--color-bg);
   border-radius: 12px;
 }
