@@ -43,7 +43,7 @@ import ProposalSentScreen from './screens/ProposalSentScreen'
 
 // 분실자: AI 매칭 결과 → 소유권 확인 → 감사·전달 방식 → 수령
 export default function useMatchingRoutes() {
-  const { activeTab, setActiveTab, demo, lost, found, matches, dialogs, actions, verificationResultPath } = useAppState()
+  const { activeTab, setActiveTab, lost, found, matches, dialogs, actions, verificationResultPath } = useAppState()
   const navigate = useNavigate()
   const location = useLocation()
   const stepRoute = useStepRoute()
@@ -81,15 +81,12 @@ export default function useMatchingRoutes() {
       key="/matching"
       path="/matching"
       element={
-        <BackTabScreen title="AI 매칭" activeTab={activeTab} onSelectTab={setActiveTab}>
+        <BackTabScreen title="AI 매칭 결과" activeTab={activeTab} onSelectTab={setActiveTab}>
           <AiMatching
             completedItem={lost.completedItem}
-            onEditItem={lost.editCompletedItem}
             isApprovalResultReady={lost.isApprovalResultReady}
             completedFoundItem={found.completedFoundItem}
-            onEditFoundItem={found.editCompletedItem}
             foundMatchResultPath={found.foundFlowResumePath}
-            lostItemResumePath={demo.isQuizFailFlow ? `${OWNERSHIP}/quiz-failed` : undefined}
             liveMatches={matches.liveMatches}
             onSelectCandidate={(candidate) => {
               matches.setSelectedMatch(candidate)
