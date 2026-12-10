@@ -129,109 +129,35 @@
   font-family: inherit;
 }
 
-/* ⑤ 분실물 기억 카드 (Figma 1343:53910) */
-.register-complete__remember {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
-  padding: 27px 16px;
-  border-radius: 12px;
-  background: #f7f8f9;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
+
+/* 분실물 등록 완료 — Figma 1494:42744 (헤더 아래 106px에 그래픽, 위에서부터 배치) */
+/* 버튼만 x17·폭 369 */
+.register-complete--lost .register-complete__next-wrap {
+  padding-left: 1px;
 }
 
-.register-complete__remember-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+.register-complete--lost .register-complete__body {
+  justify-content: flex-start;
+  padding-top: 86px;
 }
 
-.register-complete__remember-text {
-  margin: 0;
-  padding: 1px 0;
+.register-complete--lost .register-complete__card {
+  width: 370px;
+  max-width: 100%;
+}
+
+.register-complete--lost .register-complete__desc {
+  line-height: 22px;
+}
+
+.register-complete--lost .register-complete__card-meta {
   font-size: 14px;
-  line-height: 14.7px;
-  letter-spacing: -0.46px;
-  color: #868b94;
-}
-
-.register-complete__remember-close {
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-}
-
-.register-complete__remember-close img {
-  display: block;
-  width: 16px;
-  height: 16px;
-}
-
-.register-complete__remember-actions {
-  display: flex;
-  gap: 10px;
-}
-
-.register-complete__remember-btn {
-  flex: 1;
-  height: 47.7px;
-  border: 0.9px solid rgba(0, 0, 0, 0.06);
-  border-radius: 7.3px;
-  background: #f7f8f9;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 16.5px;
-  color: #1a1c20;
-  cursor: pointer;
-}
-
-.register-complete__remember-btn--primary {
-  border: none;
-  background: #2a3038;
-  color: #ffffff;
-  box-shadow: 0 1.8px 4.6px rgba(0, 0, 0, 0.1);
-}
-
-/* Figma 1387:27902 기억 카드 (354×122): 가운데 문구 → 버튼 2개 */
-.register-complete__remember {
-  gap: 0;
-  height: 122px;
-  padding: 17.8px 16px 18.3px;
-  box-sizing: border-box;
-}
-
-.register-complete__remember-head {
-  justify-content: center;
-  height: 19px;
-  margin-bottom: 19.2px;
-}
-
-.register-complete__remember-text {
-  padding: 0;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 19px;
+  line-height: 15px;
   letter-spacing: 0;
-  color: #1a1c20;
 }
 
-.register-complete__remember-btn {
-  height: 47.7px;
-  padding: 1px 6px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 7.3px;
-  background: #f7f8f9;
-  line-height: 16.5px;
-}
-
-.register-complete__remember-btn--primary {
-  border: none;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.64);
-  box-shadow: none;
+.register-complete--lost .register-complete__card-desc {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0;
 }

@@ -1,0 +1,442 @@
+/* Figma 1685:1762 분실물 등록 단계형. 위치는 헤더(44px) 아래 기준 */
+.lost-steps {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.lost-steps::-webkit-scrollbar {
+  display: none;
+}
+
+.lost-steps__badge-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+}
+
+.lost-steps__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--color-gray-200);
+  color: var(--color-fg-neutral-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.lost-steps__body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 24px 16px 0;
+}
+
+.lost-steps__head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lost-steps__title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.lost-steps__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 32px;
+  color: #171717;
+}
+
+.lost-steps__title-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-gray-700);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.lost-steps__subtitle {
+  margin: 0;
+  font-size: 14px;
+}
+
+.lost-steps__subtitle--medium {
+  font-weight: 500;
+  line-height: 19px;
+  color: #757b85;
+}
+
+.lost-steps__subtitle--regular {
+  font-weight: 400;
+  line-height: 15px;
+  color: var(--color-fg-neutral-muted);
+}
+
+.lost-steps__field {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lost-steps__field--with-hint {
+  gap: 12px;
+}
+
+.lost-steps__label {
+  margin: 0;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 16px !important;
+  color: var(--color-gray-1000) !important;
+}
+
+.lost-steps__hint {
+  margin: 0;
+  padding: 0 8px;
+  font-size: 14px;
+  line-height: 15px;
+  color: #565d6c;
+}
+
+.lost-steps__next-wrap {
+  margin-top: auto;
+  padding: 32px 16px 0 17px;
+}
+
+/* 1/4 사진 — Figma Attachment Input(1494:41921) 115.625px 타일 */
+.lost-steps__photo .seed-field__header {
+  padding-left: 0;
+  margin-bottom: 4px; /* 라벨~타일 12px */
+}
+
+.lost-steps__photo .seed-attachment-input__container {
+  gap: 11.563px;
+  padding-top: 8px;
+  margin-top: -8px;
+}
+
+.lost-steps__photo .seed-attachment-input__itemGroup {
+  gap: 11.563px;
+}
+
+.lost-steps__photo-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5.781px;
+  width: 115.625px;
+  height: 115.625px;
+  flex-shrink: 0;
+  border: 1.445px solid var(--color-stroke-weak);
+  border-radius: 17.344px;
+  background: var(--color-bg);
+  cursor: pointer;
+}
+
+.lost-steps__photo-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lost-steps__photo-trigger img {
+  width: 34.688px;
+  height: 34.688px;
+}
+
+.lost-steps__photo-count {
+  font-size: 17.344px;
+  line-height: 23.125px;
+  color: var(--color-gray-700);
+}
+
+.lost-steps__photo-count strong {
+  color: var(--color-gray-1000);
+  font-weight: 400;
+}
+
+.lost-steps__photo .seed-attachment-input-item__root {
+  width: 115.625px;
+  height: 115.625px;
+  border-radius: 17.344px;
+  --remove-button-mask-size: 34.688px;
+  --remove-button-mask-offset: 8.672px;
+}
+
+.lost-steps__photo .seed-attachment-input-item__removeButton {
+  top: -7.23px;
+  right: -4.34px;
+  width: 28.906px;
+  height: 28.906px;
+  --seed-icon-size: 14.453px;
+}
+
+/* 4/4 위치 — Figma List Item(1494:42033) */
+.lost-steps__location-row {
+  padding: 12px 16px;
+}
+
+.lost-steps__location-row .lost-register__location-text {
+  flex: 1;
+  min-width: 0;
+  padding-right: 10px;
+}
+
+.lost-steps__location-row:not(.lost-register__location-row--unknown) .lost-register__location-title {
+  font-weight: 400;
+  color: var(--color-gray-1000);
+}
+
+/* 분실물 사진을 가지고 있나요? — Figma 1494:42060 */
+.lost-steps__question {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 16px 0;
+}
+
+.lost-steps__question-title {
+  margin: 0;
+  padding: 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 32px;
+  color: #171717;
+}
+
+.lost-steps__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 362px;
+  max-width: 100%;
+}
+
+.lost-steps__choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 80px;
+  padding: 0 15px 0 19px; /* Figma 테두리는 안쪽이라 패딩에서 1px 뺌 */
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-md);
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* 테두리 2px이어도 안 내용 위치는 그대로 */
+.lost-steps__choice--selected {
+  padding: 0 14px 0 18px;
+  border: 2px solid var(--color-gray-1000);
+}
+
+.lost-steps__choice-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lost-steps__choice-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  color: var(--color-gray-1000);
+}
+
+.lost-steps__choice-desc {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-fg-neutral-muted);
+}
+
+.lost-steps__choice-control {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.lost-steps__choice-control--empty {
+  box-sizing: border-box;
+  border: 1px solid var(--color-stroke-weak);
+  border-radius: 9999px;
+}
+
+/* 등록할 내용 확인 — Figma 1494:42069 */
+.lost-review__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 16px 0;
+}
+
+.lost-review__head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lost-review__title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lost-review__title {
+  height: 30px;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  color: #171717;
+}
+
+.lost-review__subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  color: #757b85;
+}
+
+.lost-review__callout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--color-gray-200);
+}
+
+.lost-review__callout-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.lost-review__callout-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--color-gray-1000);
+}
+
+.lost-review__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lost-review__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px; /* Figma: 테두리 포함 높이 76 */
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-md);
+}
+
+.lost-review__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 4px 8px;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--color-fg-neutral-muted);
+}
+
+.lost-review__item-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lost-review__item-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--color-gray-1000);
+}
+
+.lost-review__item-desc {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--color-gray-700);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lost-review__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: var(--color-brand);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.lost-review__badge--skipped {
+  background: var(--color-gray-700);
+}
+
+.lost-review__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding: 32px 16px 0 17px;
+}
+
+.lost-review__edit {
+  height: 52px;
+  border: none;
+  background: transparent;
+  color: var(--color-gray-1000);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19px;
+  cursor: pointer;
+}
+
+.lost-review__submit {
+  font-weight: 700;
+}
