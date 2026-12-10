@@ -350,7 +350,7 @@ export default function useFoundMatchRoutes() {
     ),
     stepRoute(
       `${IN_PERSON}/place`,
-      { title: '받을 편의점 선택', backTo: IN_PERSON },
+      { title: '약속 장소 선택', backTo: IN_PERSON },
       <InPersonPlaceSelect value={found.inPersonSchedulePlace} onConfirm={found.setInPersonSchedulePlace} backTo={IN_PERSON} />,
     ),
   ]

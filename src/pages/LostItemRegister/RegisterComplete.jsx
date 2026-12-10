@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SuccessGraphic from '../../components/common/SuccessGraphic/SuccessGraphic'
 import './RegisterComplete.css'
@@ -21,10 +20,8 @@ function getObjectParticle(value) {
   return '을'
 }
 
-export default function RegisterComplete({ item, onNext, onRemember }) {
+export default function RegisterComplete({ item, onNext }) {
   const navigate = useNavigate()
-  // ⑤ 분실물 기억 카드 (Figma 1343:53910) — 보관함에서 불러온 물건이면 안 띄움
-  const [isRememberOpen, setRememberOpen] = useState(Boolean(onRemember) && !item?.fromStorage)
 
   if (!item) return null
 
@@ -42,7 +39,7 @@ export default function RegisterComplete({ item, onNext, onRemember }) {
   }
 
   return (
-    <div className="register-complete">
+    <div className="register-complete register-complete--lost">
       <div className="register-complete__body">
         <SuccessGraphic />
 
@@ -66,32 +63,6 @@ export default function RegisterComplete({ item, onNext, onRemember }) {
       </div>
 
       <div className="register-complete__next-wrap">
-        {isRememberOpen && (
-          <div className="register-complete__remember">
-            <div className="register-complete__remember-head">
-              <p className="register-complete__remember-text">이 물건을 내 물건 보관함에 기억해둘까요?</p>
-            </div>
-            <div className="register-complete__remember-actions">
-              <button
-                type="button"
-                className="register-complete__remember-btn"
-                onClick={() => setRememberOpen(false)}
-              >
-                괜찮아요
-              </button>
-              <button
-                type="button"
-                className="register-complete__remember-btn register-complete__remember-btn--primary"
-                onClick={() => {
-                  onRemember(item)
-                  setRememberOpen(false)
-                }}
-              >
-                기억하기
-              </button>
-            </div>
-          </div>
-        )}
         <button type="button" className="register-complete__next" onClick={handleNext}>
           홈으로
         </button>

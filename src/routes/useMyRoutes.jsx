@@ -67,7 +67,6 @@ export default function useMyRoutes() {
       '/my/storage/new',
       { title: '분실물 추가', backTo: '/my/storage' },
       <LostItemRegister
-        mode="storage"
         draft={storage.storageDraft}
         onDraftChange={storage.setStorageDraft}
         onSave={saveStorageItem}

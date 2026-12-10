@@ -1,11 +1,12 @@
 .in-person-place-select {
   display: flex;
   flex-direction: column;
+  min-height: 100%;
 }
 
 .in-person-place-select__map {
   position: relative;
-  height: 261px;
+  flex: 1 0 306px; /* Figma 1711:42814: 최소 306, 남는 높이는 지도가 채워 목록·버튼이 아래에 붙음 */
   overflow: hidden;
   background: #e5e5e5;
 }
@@ -56,7 +57,7 @@
 .in-person-place-select__controls {
   position: absolute;
   right: 16px;
-  top: 118px;
+  bottom: 41px; /* Figma: 지도 아래에서 41 (시트 위 20) */
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -85,7 +86,7 @@
 .in-person-place-select__pin {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: calc(50% - 7px); /* Figma: 지도 가운데보다 7px 위 */
   z-index: 1;
   width: 56px;
   height: 56px;
@@ -137,11 +138,11 @@
 .in-person-place-select__sheet {
   position: relative;
   z-index: 1;
-  margin-top: -19px;
+  margin-top: -21px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 20px;
+  padding: 20px 20px 0; /* 버튼~화면 끝 34px(버튼~홈 인디케이터 21px)는 앱 셸이 맡음 */
   border-radius: 12px 12px 0 0;
   background: var(--color-bg);
   box-sizing: border-box;
