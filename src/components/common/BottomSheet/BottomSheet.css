@@ -1,5 +1,5 @@
 .bottom-sheet-overlay {
-  position: absolute;
+  position: fixed; /* 앱 셸 전체(헤더·하단 인디케이터 영역까지) 덮기 — .app-shell의 transform이 기준 */
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
   display: flex;
@@ -14,7 +14,7 @@
   max-height: 80%;
   background: var(--color-bg);
   border-radius: 20px 20px 0 0;
-  padding: 26px var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom, 0));
+  padding: 26px var(--space-4) max(34px, env(safe-area-inset-bottom, 0px)); /* 버튼~화면 끝 34px */
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-lg);

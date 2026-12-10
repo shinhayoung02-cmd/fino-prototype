@@ -108,7 +108,7 @@
 .found-item-register .bottom-sheet {
   position: relative;
   border-radius: 24px 24px 0 0;
-  padding: 0 0 env(safe-area-inset-bottom, 0);
+  padding: 0 0 max(18px, env(safe-area-inset-bottom, 0px)); /* + 내용 아래 16px = 화면 끝 34px */
 }
 
 .found-item-register .bottom-sheet__handle {
