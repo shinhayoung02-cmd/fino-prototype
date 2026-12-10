@@ -4,7 +4,7 @@ import { DatePicker } from '@seed-design/react'
 import iconInfo from '../../assets/ai-matching/icon-info-informative.svg'
 import iconClockSelect from '../../assets/ai-matching/icon-clock-select.svg'
 import iconChevronRight from '../../assets/ai-matching/icon-chevron-right.svg'
-import iconProgressStepDone from '../../assets/ai-matching/icon-progress-step-done.svg'
+import ProgressSteps from '../../components/common/ProgressSteps/ProgressSteps'
 import iconPayment from '../../assets/ai-matching/icon-payment.svg'
 import iconClock from '../../assets/ai-matching/icon-clock.svg'
 import BottomSheet from '../../components/common/BottomSheet/BottomSheet'
@@ -17,7 +17,6 @@ const PROGRESS_STEPS = [
   { label: '전달완료', done: false },
 ]
 
-const LAST_DONE_INDEX = PROGRESS_STEPS.reduce((acc, step, index) => (step.done ? index : acc), -1)
 
 function pad2(value) {
   return String(value).padStart(2, '0')
@@ -86,41 +85,7 @@ export default function InPersonScheduleConfirm({ place, onSelectPlace, slot: se
         </p>
       </div>
 
-      <div className="in-person-schedule__progress">
-        {PROGRESS_STEPS.map((step, index) => (
-          <div className="in-person-schedule__progress-step" key={step.label}>
-            {index > 0 && (
-              <div
-                className={`in-person-schedule__progress-connector${
-                  step.done && PROGRESS_STEPS[index - 1].done
-                    ? ' in-person-schedule__progress-connector--active'
-                    : ''
-                }${index === LAST_DONE_INDEX ? ' in-person-schedule__progress-connector--latest' : ''}`}
-              />
-            )}
-            <div className="in-person-schedule__progress-node">
-              {step.done ? (
-                <img
-                  src={iconProgressStepDone}
-                  alt=""
-                  className={`in-person-schedule__progress-circle${
-                    index === LAST_DONE_INDEX ? ' in-person-schedule__progress-circle--latest' : ''
-                  }`}
-                />
-              ) : (
-                <span className="in-person-schedule__progress-circle in-person-schedule__progress-circle--empty" />
-              )}
-              <span
-                className={`in-person-schedule__progress-label${
-                  step.done ? ' in-person-schedule__progress-label--active' : ''
-                }`}
-              >
-                {step.label}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
+      <ProgressSteps steps={PROGRESS_STEPS} className="in-person-schedule__progress" />
 
       <div className="in-person-schedule__item-card">
         <div className="in-person-schedule__item-photo">
