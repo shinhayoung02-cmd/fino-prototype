@@ -319,8 +319,11 @@ export function LostReviewStep({ draft, onRegister }) {
   ]
 
   // 저장 실패 시 화면 유지 (trySave가 알림)
+  const [saving, setSaving] = useState(false)
   const handleRegister = async () => {
+    setSaving(true)
     if (await onRegister()) navigate('/lost/new/done')
+    else setSaving(false)
   }
 
   return (
@@ -361,8 +364,8 @@ export function LostReviewStep({ draft, onRegister }) {
         <button type="button" className="lost-review__edit" onClick={() => navigate(LOST_STEP_PATHS.question)}>
           수정하기
         </button>
-        <button type="button" className="lost-register__next lost-review__submit" onClick={handleRegister}>
-          물건 찾기 시작하기
+        <button type="button" className="lost-register__next lost-review__submit" disabled={saving} onClick={handleRegister}>
+          {saving ? '등록하고 있어요…' : '물건 찾기 시작하기'}
         </button>
       </div>
     </div>

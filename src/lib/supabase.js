@@ -97,6 +97,8 @@ async function uploadPhotoFiles(userId, kind, itemId, photos = []) {
 
 const removePhotoFiles = (paths) => (paths.length ? supabase.storage.from('item-photos').remove(paths) : null)
 
+const ATTRS_WAIT_MS = 5000
+
 const TABLE = { lost: 'lost_items', found: 'found_items', storage: 'storage_items' }
 
 // 등록 draft → 테이블 행. 위치는 동네(area)와 정확한 주소(address)를 나눠 저장 — 상대에겐 area만 보임
@@ -118,8 +120,13 @@ export async function saveItem(kind, draft, extra) {
   if (!user) throw new Error('로그인이 필요해요')
   // 순서: id 미리 생성 → 사진 업로드 → 물건 저장(여기서 매칭 트리거) → 사진 기록. 사진 실패 시 물건은 저장 안 됨
   const id = crypto.randomUUID()
-  const row = { id, ...toRow(kind, draft, extra), attrs: await ensureAttrs(draft) }
-  const paths = await uploadPhotoFiles(user.id, kind, id, draft.photos)
+  // AI 특징과 사진 업로드는 동시에. 특징이 늦으면 없이 저장(매칭은 글자 비교로 대체)
+  // ponytail: 5초 넘으면 특징 버림 — 매칭 정확도가 아쉬우면 저장 후 특징 채우고 재매칭(1번 안)
+  const [attrs, paths] = await Promise.all([
+    Promise.race([ensureAttrs(draft), new Promise((resolve) => setTimeout(() => resolve(null), ATTRS_WAIT_MS))]),
+    uploadPhotoFiles(user.id, kind, id, draft.photos),
+  ])
+  const row = { id, ...toRow(kind, draft, extra), attrs }
   const { error } = await supabase.from(TABLE[kind]).insert(row)
   if (error) {
     await removePhotoFiles(paths)
